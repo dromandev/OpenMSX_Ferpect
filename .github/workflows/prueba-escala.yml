@@ -1,0 +1,18 @@
+name: Prueba de escala (solo Windows)
+on:
+  push:
+    branches: [prueba-escala]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        fetch-depth: 0
+    - uses: ./.github/actions/build
+      with:
+        os: mingw-w64
+        cpu: x86_64
+        flavour: opt
